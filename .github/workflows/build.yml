@@ -29,10 +29,14 @@ jobs:
         run: unzip -o SyncSound_Starter_Bluetooth.zip
 
       - name: Build Android app
-        run: gradle -p project/SyncSound :app:assembleDebug
+        run:  |
+  PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
+  echo "Fant prosjektet i: $PROJECT_DIR"
+  gradle -p "$PROJECT_DIR" :app:assembleDebug
 
-      - name: Upload APK
+      name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SyncSound-APK
-          path: project/SyncSound/app/build/outputs/apk/debug/app-debug.apk
+          path: project/**/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
