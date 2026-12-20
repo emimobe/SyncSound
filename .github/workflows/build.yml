@@ -26,7 +26,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract new SyncSound project
-        run: unzip -o SyncSound_NewProject.zip -d project
+        run: unzip -o SyncSound_GroupFix.zip -d project
 
       - name: Build Android app
         run: gradle -p project :app:assembleDebug
