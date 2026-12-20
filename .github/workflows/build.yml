@@ -26,7 +26,7 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-        run: unzip -o SyncSound_Starter_Bluetooth.zip -d project
+        run: unzip -o SyncSound_Phase1_DeviceDiscovery.zip -d project
 
       - name: Find and build Android app
         run: |
