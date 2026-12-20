@@ -26,8 +26,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: |
-          unzip -o SyncSound_Starter.zip -d project
+        run: unzip -o SyncSound_Starter.zip -d project
+
+      - name: Build Android app
+        run: gradle -p project/SyncSound :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
