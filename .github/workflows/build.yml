@@ -29,5 +29,8 @@ jobs:
         run: |
           unzip -o SyncSound_Starter.zip -d project
 
-      - name: Build Android app
-        run: gradle -p project/SyncSound :app:assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SyncSound-APK
+          path: project/SyncSound/app/build/outputs/apk/debug/app-debug.apk
