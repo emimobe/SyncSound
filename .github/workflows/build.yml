@@ -26,11 +26,13 @@ jobs:
           gradle-version: "8.9"
 
       - name: Extract project
-        run: unzip -o  SyncSound_Starter_Bluetooth.zip -d project
-      name: Show remaining code
+        run: unzip -o SyncSound_Starter_Bluetooth.zip -d project
+
+      - name: Show MainActivity
         run: |
-          echo "=== MAIN ACTIVITY COMPLETE ==="
+          echo "=== MAIN ACTIVITY ==="
           cat project/SyncSound/app/src/main/java/com/syncsound/app/MainActivity.java
+
       - name: Find and build Android app
         run: |
           PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
