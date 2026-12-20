@@ -30,4 +30,4 @@ jobs:
           unzip -o SyncSound_Starter.zip -d project
 
       - name: Build Android app
-        run: gradle -p project/SyncSound_Starter :app:assembleDebug
+        run: gradle -p project/SyncSound :app:assembleDebug
