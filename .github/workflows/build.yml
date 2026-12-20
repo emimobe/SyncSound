@@ -29,8 +29,10 @@ jobs:
         run: unzip -o  SyncSound_Starter_Bluetooth.zip -d project
       - name: Show project structure
         run: |
-          echo "=== MAIN ACTIVITY ==="
-          cat project/SyncSound/app/src/main/java/com/syncsound/app/MainActivity.java
+          echo "=== MANIFEST ==="
+          cat project/SyncSound/app/src/main/AndroidManifest.xml
+          echo "=== APP GRADLE ==="
+          cat project/SyncSound/app/build.gradle
       - name: Find and build Android app
         run: |
           PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
