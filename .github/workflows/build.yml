@@ -27,7 +27,10 @@ jobs:
 
       - name: Extract project
         run: unzip -o  SyncSound_Starter_Bluetooth.zip -d project
-
+      - name: Show project structure
+        run: |
+          echo "=== PROJECT FILES ==="
+          find project -maxdepth 4 -type f | sort | head -n 100
       - name: Find and build Android app
         run: |
           PROJECT_DIR=$(find project -name settings.gradle -printf '%h\n' | head -n 1)
